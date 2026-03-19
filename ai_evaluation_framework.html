@@ -1,0 +1,273 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .wrap { padding: 24px 16px 32px; max-width: 680px; margin: 0 auto; }
+
+  .header { text-align: center; margin-bottom: 28px; }
+  .header-tag { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-secondary); border-radius: 20px; padding: 3px 12px; margin-bottom: 10px; }
+  .header h1 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
+  .header p { font-size: 13px; color: var(--color-text-secondary); margin-top: 6px; }
+
+  .levels { display: flex; flex-direction: column; gap: 0; }
+
+  .level-card {
+    display: flex;
+    align-items: stretch;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .level-card:first-child { border-radius: 12px 12px 0 0; }
+  .level-card:last-child { border-radius: 0 0 12px 12px; }
+  .level-card:not(:last-child) { border-bottom: none; }
+  .level-card:hover { background: var(--color-background-secondary); }
+
+  .level-left {
+    width: 56px;
+    min-width: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 8px;
+    gap: 4px;
+  }
+  .level-num {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .level-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 2px;
+  }
+
+  .level-body { flex: 1; padding: 16px 16px 16px 12px; border-left: 0.5px solid var(--color-border-tertiary); }
+  .level-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .level-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .level-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .level-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; margin-bottom: 8px; }
+  .level-point { font-size: 12px; color: var(--color-text-tertiary); line-height: 1.5; padding-left: 12px; border-left: 2px solid var(--color-border-tertiary); }
+  .level-detail { display: none; padding-top: 10px; }
+  .level-detail.open { display: block; }
+  .chevron { font-size: 12px; color: var(--color-text-tertiary); margin-left: auto; transition: transform 0.2s; }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* Colors per level */
+  .l1 .level-left { background: #EAF3DE; }
+  .l1 .level-num, .l1 .level-dot { color: #3B6D11; }
+  .l1 .level-dot { background: #3B6D11; }
+  .l1 .level-badge { background: #EAF3DE; color: #3B6D11; }
+  @media (prefers-color-scheme: dark) {
+    .l1 .level-left { background: #173404; }
+    .l1 .level-num, .l1 .level-dot { color: #C0DD97; }
+    .l1 .level-dot { background: #C0DD97; }
+    .l1 .level-badge { background: #173404; color: #C0DD97; }
+  }
+
+  .l2 .level-left { background: #E1F5EE; }
+  .l2 .level-num, .l2 .level-dot { color: #0F6E56; }
+  .l2 .level-dot { background: #0F6E56; }
+  .l2 .level-badge { background: #E1F5EE; color: #0F6E56; }
+  @media (prefers-color-scheme: dark) {
+    .l2 .level-left { background: #04342C; }
+    .l2 .level-num, .l2 .level-dot { color: #9FE1CB; }
+    .l2 .level-dot { background: #9FE1CB; }
+    .l2 .level-badge { background: #04342C; color: #9FE1CB; }
+  }
+
+  .l3 .level-left { background: #E6F1FB; }
+  .l3 .level-num, .l3 .level-dot { color: #185FA5; }
+  .l3 .level-dot { background: #185FA5; }
+  .l3 .level-badge { background: #E6F1FB; color: #185FA5; }
+  @media (prefers-color-scheme: dark) {
+    .l3 .level-left { background: #042C53; }
+    .l3 .level-num, .l3 .level-dot { color: #B5D4F4; }
+    .l3 .level-dot { background: #B5D4F4; }
+    .l3 .level-badge { background: #042C53; color: #B5D4F4; }
+  }
+
+  .l4 .level-left { background: #FAEEDA; }
+  .l4 .level-num, .l4 .level-dot { color: #854F0B; }
+  .l4 .level-dot { background: #854F0B; }
+  .l4 .level-badge { background: #FAEEDA; color: #854F0B; }
+  @media (prefers-color-scheme: dark) {
+    .l4 .level-left { background: #412402; }
+    .l4 .level-num, .l4 .level-dot { color: #FAC775; }
+    .l4 .level-dot { background: #FAC775; }
+    .l4 .level-badge { background: #412402; color: #FAC775; }
+  }
+
+  .l5 .level-left { background: #FCEBEB; }
+  .l5 .level-num, .l5 .level-dot { color: #A32D2D; }
+  .l5 .level-dot { background: #A32D2D; }
+  .l5 .level-badge { background: #FCEBEB; color: #A32D2D; }
+  @media (prefers-color-scheme: dark) {
+    .l5 .level-left { background: #501313; }
+    .l5 .level-num, .l5 .level-dot { color: #F7C1C1; }
+    .l5 .level-dot { background: #F7C1C1; }
+    .l5 .level-badge { background: #501313; color: #F7C1C1; }
+  }
+
+  /* Progress bar */
+  .progress-section { margin-bottom: 20px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .progress-track { height: 8px; background: var(--color-background-secondary); border-radius: 4px; display: flex; overflow: hidden; gap: 2px; }
+  .progress-seg { flex: 1; border-radius: 2px; }
+
+  /* Bottom notes */
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .note-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+  .note-icon { font-size: 14px; margin-bottom: 4px; }
+  .note-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+  .note-body { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-tertiary); margin: 20px 0 10px; }
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <div class="header-tag">37期 カスタマー統括部 定性評価</div>
+    <h1>AI活用評価フレームワーク</h1>
+    <p>OP・サポート・CX 全員対象 ／ 生産性向上と業務変革</p>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-label"><span>着手</span><span>基本水準</span><span>標準</span><span>高評価</span><span>最高評価</span></div>
+    <div class="progress-track">
+      <div class="progress-seg" style="background:#639922"></div>
+      <div class="progress-seg" style="background:#1D9E75"></div>
+      <div class="progress-seg" style="background:#378ADD"></div>
+      <div class="progress-seg" style="background:#BA7517"></div>
+      <div class="progress-seg" style="background:#E24B4A"></div>
+    </div>
+  </div>
+
+  <div class="levels">
+
+    <div class="level-card l1" onclick="toggle(this)">
+      <div class="level-left">
+        <div class="level-num">1</div>
+        <div class="level-dot"></div>
+      </div>
+      <div class="level-body">
+        <div class="level-top">
+          <span class="level-title">基礎・体験</span>
+          <span class="level-badge">着手</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="level-desc">Gemini等の生成AIを日常業務で実際に触れている</div>
+        <div class="level-detail">
+          <div class="level-point">食わず嫌いをなくし、検索や文章作成の補助として実際に使ってみた状態。失敗も「挑戦」としてプラス評価。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="level-card l2" onclick="toggle(this)">
+      <div class="level-left">
+        <div class="level-num">2</div>
+        <div class="level-dot"></div>
+      </div>
+      <div class="level-body">
+        <div class="level-top">
+          <span class="level-title">工夫・プロンプト設計</span>
+          <span class="level-badge">基本水準</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="level-desc">定型プロンプトを工夫し、壁打ち・作業アシスタントとして活用できている</div>
+        <div class="level-detail">
+          <div class="level-point">「どう指示すれば欲しい答えが返ってくるか」を理解し、業務効率化に活かせているかがポイント。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="level-card l3" onclick="toggle(this)">
+      <div class="level-left">
+        <div class="level-num">3</div>
+        <div class="level-dot"></div>
+      </div>
+      <div class="level-body">
+        <div class="level-top">
+          <span class="level-title">構造化とプロトタイプ作成</span>
+          <span class="level-badge">期待通り・標準</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="level-desc">Dify / GAS等のローコードツールで業務自動化ツールを作成</div>
+        <div class="level-detail">
+          <div class="level-point">業務フローを構造化し、課題を分解してAIで解決するロジックが組めているか。月1回のノウハウ共有会での発表を推奨。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="level-card l4" onclick="toggle(this)">
+      <div class="level-left">
+        <div class="level-num">4</div>
+        <div class="level-dot"></div>
+      </div>
+      <div class="level-body">
+        <div class="level-top">
+          <span class="level-title">実運用とインパクト創出</span>
+          <span class="level-badge">期待以上・高評価</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="level-desc">AIツールが実運用に組み込まれ、工数削減・ミス撲滅など明確な効果を生み出した</div>
+        <div class="level-detail">
+          <div class="level-point">「作っただけ」ではなく現場のペインを実際に除去できたか。本番運用前は小俣・進藤のセキュリティ＆設計レビューが必須。定量評価（業績）にも直結。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="level-card l5" onclick="toggle(this)">
+      <div class="level-left">
+        <div class="level-num">5</div>
+        <div class="level-dot"></div>
+      </div>
+      <div class="level-body">
+        <div class="level-top">
+          <span class="level-title">全体最適と波及</span>
+          <span class="level-badge">極めて優秀・最高評価</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="level-desc">他部門を巻き込んだAI自動化でカスタマー統括部全体の生産性・コストに大きく貢献</div>
+        <div class="level-detail">
+          <div class="level-point">個人・自チームの枠を超え、BPO費用抑制など全社視点でのオペレーション革命を牽引したか。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="notes">
+    <div class="note-card">
+      <div class="note-icon">—</div>
+      <div class="note-title">減点主義の排除</div>
+      <div class="note-body">L1〜2での失敗・試行錯誤も「挑戦」としてプラス評価。まず触れることが大切。</div>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">—</div>
+      <div class="note-title">定量評価との連携</div>
+      <div class="note-body">L4〜5で大きな工数・コスト削減を達成した場合、イノベーション目標として業績評価にも反映。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggle(card) {
+  const detail = card.querySelector('.level-detail');
+  const chevron = card.querySelector('.chevron');
+  const isOpen = detail.classList.contains('open');
+  detail.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+</script>
